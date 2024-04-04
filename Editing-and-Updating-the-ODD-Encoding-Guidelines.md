@@ -39,9 +39,15 @@ Some hints on how to write it in TEI (Markdown would be nicer, though)...
                         als Methode einer textempirischen Literaturwissenschaft. In P. Ajouri, K.
                         Mellmann, &amp; C. Rauen (Eds.), Empirie in der Literaturwissenschaft (S.
                         201–247). Mentis </bibl>` in `<div xml:id="bibliography">` (`/TEI/text/body/div[@xml:id='bibliography']`)
+* use TEI elements to explicitly mark up element and attribute names: MUST use `<gi>` for TEI element names, e.g. `<gi>teiHeader</gi>`, for attribute names us `<att>`. There are other elements, see [TEI Guidelines Chapter Documentation Elements](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/TD.html)
 
-
-
+``` 
+<p>Therefore the plays encoded for the DraCor plattform have an additional section
+                    in their metadata in the <gi>teiHeader</gi> that lists all characters as
+                        <gi>person</gi> elements in a <gi>listPerson</gi> and assigns them an unique
+                    identifier <att>xml:id</att>, that is then used in the attribute <att>who</att>
+                    to link the individual speech acts <gi>sp</gi> with their respective speakers. <!-- ... --> </p>
+```
 
 
 ### Examples
