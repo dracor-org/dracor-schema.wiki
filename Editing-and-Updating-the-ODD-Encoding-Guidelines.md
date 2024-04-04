@@ -52,6 +52,15 @@ Some hints on how to write it in TEI (Markdown would be nicer, though)...
                     to link the individual speech acts <gi>sp</gi> with their respective speakers. <!-- ... --> </p>
 ```
 
+* typographical stuff, e.g. `<hi rend="bold">network analysis of literary texts</hi>`
+
+* some other stuff, that is not functional at the moment: 
+Special rendering of paragraphs, e.g.
+```<p rend="hint"> It is possible to convert a .txt file encoded in UTF-8 to a
+                        basic DraCor format through the experimental <ref
+                            target="https://github.com/dracor-org/ezdrama">EzDrama</ref> conversion
+                        tool (Python script). </p>```
+
 
 
 
