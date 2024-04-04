@@ -120,7 +120,7 @@ Please just don't import elements without really customizing them. Customizing a
 * Set the value of the attribute `@mode` to `"change"`. This means that you take over everything from the TEI Guidelines (as seen on the Website), but the things that are explicitly changed in the `<moduleSpec>`.
 * in the `<elementSpec>` there is a certain order of elements; could check the content model of this element or use the Oxygen Editor Autocomplete function.
 * De-clutter the attributes by editing the `<attList>`. Remove unnecessary attributes by "deleting" them, by (OK that might be confusing):
-`<attDef ident="xml:id" mode="delete"/>`. The attribute `@ident` MUST contain the name of the attribute as in the Guidelines; to get rid of it, set the value of the attribute "@mode" to `"delete"`. 
+`<attDef ident="xml:id" mode="delete"/>`. The attribute `@ident` MUST contain the name of the attribute as in the Guidelines; to get rid of it, set the value of the attribute "@mode" to `"delete"`. A remark: This approach is not the most efficient way to remove unwanted attributes. In general it would be better to remove whole Attribute modules but I started to do it this way; switching this would involve a lot of reading into the module structure of the TEI and heavy editing of the `<schemaSpec>`. Maybe, this could be tackled at some time but with care.
 * Some attribute should not be deleted but, for example, we want to document them or restrict the values that can be used as the value of the element, use `mode="change"`in this case, e.g.
 
 ```
@@ -149,3 +149,12 @@ In the HTML rendering of the ODD it looks as such:
 
 <img width="1095" alt="Bildschirmfoto 2024-04-04 um 11 08 16" src="https://github.com/dracor-org/dracor-schema/assets/12182347/cdb585cb-24f9-494d-8ca9-e309b579b927">
 
+If I add a closed list, I normally replace (!) the original list with setting the value of `@mode` to `"replace"`. Setting the mode to `"change"` seemed to have no effect on the generated schema whatsoever.
+
+* The content model of an element can be changed, which is currently done very rarely, e.g. on the element `<label>` we allow text only
+`<content><textNode/></content>`. Compare next fig. to the original Guideline version of [label](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ref-label.html).
+
+<img width="847" alt="Bildschirmfoto 2024-04-04 um 11 16 29" src="https://github.com/dracor-org/dracor-schema/assets/12182347/a23d09fd-c35d-422b-b81f-64bad1305019">
+
+* Schematron
+can be used in the ODD to restrict the allowed content of an element/attribute even further. I think it is worthwhile but should maybe tackled at a future meeting (e.g. in Vienna as side event of the Training School)
