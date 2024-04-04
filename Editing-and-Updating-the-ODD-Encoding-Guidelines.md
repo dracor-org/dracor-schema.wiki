@@ -52,6 +52,8 @@ Some hints on how to write it in TEI (Markdown would be nicer, though)...
                     to link the individual speech acts <gi>sp</gi> with their respective speakers. <!-- ... --> </p>
 ```
 
+* Add many good examples! Use Tag `<egXML>`. See also section on adding examples directly to the elements in the schema below.
+
 * typographical stuff, e.g. `<hi rend="bold">network analysis of literary texts</hi>`
 
 * some other stuff, that is not functional at the moment: 
@@ -61,10 +63,27 @@ Special rendering of paragraphs, e.g.
                             target="https://github.com/dracor-org/ezdrama">EzDrama</ref> conversion
                         tool (Python script). </p>```
 
+**TASKS**:
+* Revise the Encoding Guidelines; maybe we should brainstorm on aspects that REALLY need to be documented, e.g. What are the dates/years,... how to describe the source (digital/printed); bibliographic metadata; 
+* better interlink the various documentation formats, e.g. FAQ, OpenAPI Spec, Ontology(?), Written Documentation elsewhere (e.g. issues on GitHub), Report "On Programmable Corpora" (the "feature" tables!). 
+* Document  the elements (and encoding strategies) that are paramount for the API to work! Maybe we mark things that are "optional" and others that are important for extractors in the API xQuery Code.
+* think about the HTML rendering on the dracor-frontend (this will be what users will refer to)
 
+### Adapting the Schema
 
+Unlike the Guidelines the part that is used to generate the schema is more formalized and easier to "break". Also, stuff that is changed here SHOULD maybe be discussed first as GitHub issues somewhere (maybe check with Carsten to see what are the implications for whole infrastructure). We should really come up with some kind of editing workflow here!
+
+### Editing-Workflow: How to change the schema
+To be discussed at Apr. 4th
+
+Normally, this process involves and starts with reading the respective sections of the [TEI Guidelines](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/index.html).
+Look here: https://www.tei-c.org/release/doc/tei-p5-doc/en/html/REF-ELEMENTS.html and then look at the detail page, e.g. https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ref-castList.html Need to know in which module – "Module" an element is included (This is the most important part); always check this because it is often not obvious which module an element is coming from! Maybe also try to understand the attributes the content model.
+
+Some practical hints on how to edit:
 
 ### Examples
+
+Please add good DraCor examples!
 
 ```
 <exemplum source="#ger000389">
@@ -87,4 +106,46 @@ Special rendering of paragraphs, e.g.
 **TASKS**:
 * Add real world examples from DraCor corpora to all elements `<elementSpec>`; find things to fix with xPath `//elementSpec[not(exemplum)]`
 * identify examples `<exemplum>` that are not explicitly linked to a play by attribute `@source`: xPath `//exemplum[not(@source)]`
+
+
+### Adding/removing whole elements from the Schema
+* Adding/Removing TEI elements is done by modifying the corresponding `<moduleRef>` in the the `<schemaSpec>`. 
+* Elements that are listed here are "included" in the schema (it is also possible to "exclude" instead of including – DON'T do that please!). If you want to remove and element from the schema, just remove it's name from the list in the attribute `@include`. You should also remove the corresponding element `<elementSpec>`. E.g. if you wanted to remove the element `<castList>`, then you would have to find out from which TEI module it is coming (it is the module "drama") – https://www.tei-c.org/release/doc/tei-p5-doc/en/html/DR.html 
+
+### Modifying a single element
+
+Please just don't import elements without really customizing them. Customizing an element involved adding and/or editing the respective `<elementSpec>` element. In the ODD these have been manually added (tried in chronological order) but also always STRG+F the name, e.g. `ident="actor` ... or use xPath `//elementSpec[@ident="actor"]`
+* The attribute `@ident` contains the element name; this MUST match the name included in the corresponding `<moduleRef>`! 
+* The value of the attribute `@module` MUST correspond to the right name of the module as in `<moduleRef>`... and MUST really be the right module as in TEI all schema (please always check the TEI Guidelines!!).
+* Set the value of the attribute `@mode` to `"change"`. This means that you take over everything from the TEI Guidelines (as seen on the Website), but the things that are explicitly changed in the `<moduleSpec>`.
+* in the `<elementSpec>` there is a certain order of elements; could check the content model of this element or use the Oxygen Editor Autocomplete function.
+* De-clutter the attributes by editing the `<attList>`. Remove unnecessary attributes by "deleting" them, by (OK that might be confusing):
+`<attDef ident="xml:id" mode="delete"/>`. The attribute `@ident` MUST contain the name of the attribute as in the Guidelines; to get rid of it, set the value of the attribute "@mode" to `"delete"`. 
+* Some attribute should not be deleted but, for example, we want to document them or restrict the values that can be used as the value of the element, use `mode="change"`in this case, e.g.
+
+```
+<attDef ident="type" mode="change" usage="req">
+  <valList type="closed" mode="replace">
+    <valItem ident="print">
+      <desc>Date of impressum</desc>
+    </valItem>
+    <valItem ident="premiere">
+      <desc>Date of debut performance</desc>
+    </valItem>
+    <valItem ident="written">
+      <!-- don't really understand this, IB -->
+      <desc>Date of writing</desc>
+    </valItem>
+  </valList>
+  <remarks>
+    <p>classifies date, select from the following values</p>
+  </remarks>
+</attDef>
+```
+
+In the example the attribute `@type` of the element `<date>` is changed in such a way that only three values from a closed list are allowed: "print", "premiere", "written" . `<desc>` adds a description.
+
+In the HTML rendering of the ODD it looks as such:
+
+<img width="1095" alt="Bildschirmfoto 2024-04-04 um 11 08 16" src="https://github.com/dracor-org/dracor-schema/assets/12182347/cdb585cb-24f9-494d-8ca9-e309b579b927">
 
