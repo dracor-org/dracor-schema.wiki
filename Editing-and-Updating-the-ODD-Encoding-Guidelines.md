@@ -3,7 +3,6 @@
 *ODD* (One Document Does it All) is the "format" to describe such a customization, maybe read [this](https://tei-c.org/guidelines/customization/getting-started-with-p5-odds/).
 
 ## Some ODD How Tos and Tasks 
-(Move this to a new page maybe!)
 
 ### TEI Oxygen Framework ODD
 Go to settings, Document Type Association; on project level (maybe) deactivate all BUT "TEI ODD"
