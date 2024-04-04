@@ -1,5 +1,3 @@
-Welcome to the dracor-schema wiki!
-
 ## ODD Some How Tos and Tasks 
 (Move this to a new page maybe!)
 
