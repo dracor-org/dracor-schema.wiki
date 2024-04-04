@@ -1,4 +1,4 @@
-## ODD Some How Tos and Tasks 
+## Some ODD How Tos and Tasks 
 (Move this to a new page maybe!)
 
 ### TEI Oxygen Framework ODD
